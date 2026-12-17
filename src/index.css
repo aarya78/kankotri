@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens — measured from the original Kankotri template */
+@theme {
+  --color-kk-maroon: #6e1a2c;
+  --color-kk-brown: #3d2418;
+  --color-kk-gold: #a8812f;
+  --color-kk-gold-light: #f3d48b;
+  --color-kk-green: #1f5e46;
+  --color-kk-cream: #fbf4e6;
+  --color-kk-ivory: #fffaf0;
+}
+
+:root {
+  --font-great-vibes: "Great Vibes";
+  --font-cormorant: "Cormorant Garamond";
+  --font-cinzel: "Cinzel";
+}
+
+html, body { margin: 0; background: #fbf4e6; font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif; }
+body { -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+
+
+.inv-kankotri {
+  --inv-script: var(--font-great-vibes), cursive;
+  --inv-serif: var(--font-cormorant), serif;
+  --inv-label: var(--font-cinzel), serif;
+  --inv-accent: #6e1a2c;
+  --kk-side: 12.5cqw;
+  background: #fbf4e6;
+  color: #3d2418;
+  --ch-soft: #4f4020;
+}
+.inv-kankotri .opacity-70, .inv-kankotri .opacity-80 { opacity: 1; } /* data-readable */
+
+.inv-script { font-family: var(--inv-script); font-weight: 400; }
+.inv-serif { font-family: var(--inv-serif); font-variant-numeric: lining-nums; text-wrap: pretty; }
+.inv-label { font-family: var(--inv-label); letter-spacing: .28em; text-transform: uppercase; }
+.inv-label, .inv-script { text-wrap: balance; }
+.inv-script, [data-fit-line] { transition: none !important; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes kk-twinkle { 0%,100% { opacity: .85 } 50% { opacity: .25 } }
+@keyframes kk-flicker { 0%,100% { filter: brightness(1) } 23% { filter: brightness(.8) } 41% { filter: brightness(1.1) } 67% { filter: brightness(.9) } }
+@keyframes kk-flame { 0% { transform: scale(1) rotate(-3deg) } 50% { transform: scale(.92,1.08) rotate(2deg) } 100% { transform: scale(1.04,.94) rotate(-1deg) } }
+@keyframes kk-bob { 0%,100% { translate: 0 } 50% { translate: 0 .35cqw } }
+@keyframes kk-spin { to { rotate: 360deg } }
+@keyframes kk-flap { 0% { transform: scaleY(1) } 100% { transform: scaleY(-.55) } }
+@keyframes kk-fly { 0%,100% { opacity: 0; transform: translate(0) } 30% { opacity: .9 } 50% { transform: translate(var(--dx), var(--dy)); opacity: .5 } 70% { opacity: .95 } }
+@keyframes kk-fall { 0% { opacity: 0; transform: translateY(-5cqw) rotate(0) } 8% { opacity: .95 } 50% { transform: translate(var(--sway), 90cqw) rotate(220deg) } 92% { opacity: .9 } 100% { opacity: 0; transform: translateY(180cqw) rotate(440deg) } }
+@keyframes kk-shine { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+
+.kk-star { opacity: .8; animation: kk-twinkle 3.2s ease-in-out infinite; box-shadow: 0 0 .6cqw #ffffffb3; }
+.kk-flicker { animation: kk-flicker 2.6s step-end infinite; }
+.kk-flame { transform-origin: 50% 90%; animation: kk-flame .9s ease-in-out infinite alternate; }
+.kk-bob { animation: kk-bob 3.4s ease-in-out infinite; }
+.kk-rays { animation: kk-spin 60s linear infinite; }
+.kk-bird { transform-origin: 50% 70%; animation: kk-flap .5s ease-in-out infinite alternate; }
+.kk-fly { opacity: 0; animation-name: kk-fly; animation-timing-function: ease-in-out; animation-iteration-count: infinite; box-shadow: 0 0 1.4cqw .5cqw #ffec8ca6; }
+.kk-petal { opacity: 0; animation-name: kk-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+.kk-name p { color: transparent; filter: drop-shadow(0 0 1.6cqw #fffaf0e6); background: linear-gradient(100deg,#6e1a2c 0% 40%,#e9c46a 50%,#6e1a2c 60% 100%) 100% 0/300% 100%; -webkit-background-clip: text; background-clip: text; }
+.kk-shine p { animation: kk-shine 2.4s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-star, .kk-flicker, .kk-flame, .kk-bob, .kk-rays, .kk-bird, .kk-petal, .kk-fly, .kk-shine p { animation: none !important; }
+}
